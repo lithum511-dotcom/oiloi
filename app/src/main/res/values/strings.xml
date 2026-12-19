@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">Blue Chat</string>
+    <string name="tagline">CONNECT BEYOND LIMITS.</string>
+    <string name="firebase_connected_notice">Connected to Firebase Cloud Firestore, Authentication, AI Logic &amp; App Check. Messaging is 100% free with no limits or charges.</string>
+    <string name="ai_bot_badge_notice">Automated AI Assistant powered by Gemini via Firebase AI Logic. Responses are AI-generated, not human.</string>
+    <string name="calling_setup_notice">Audio &amp; video calling requires a configured WebRTC signaling server and STUN/TURN relay. Runtime permissions and call controls work here; remote connections are disabled until configured.</string>
+    <string name="storage_setup_notice">Cloud media uploads (Firebase Storage) and push delivery (FCM) can be enabled in your Firebase Console. Local previews work cleanly on this device.</string>
+    <string name="chat_lock_boundary_note">Chat Lock hides selected conversations behind a salted SHA-256 PIN on this device. It does not provide end-to-end encryption.</string>
+    <string name="external_link_warning">You are about to open an external destination outside Blue Chat. External links are optional and never required for messaging.</string>
+    <string name="nav_chats">Chats</string>
+    <string name="nav_contacts">People</string>
+    <string name="nav_groups">Groups</string>
+    <string name="nav_calls">Calls</string>
+    <string name="nav_status">Status</string>
+    <string name="nav_settings">Settings</string>
+    <string name="cd_brand_logo">Blue Chat 3D logo</string>
+    <string name="cd_search">Search</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_profile">Open profile</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_new_chat">New chat or find by UID</string>
+    <string name="cd_send_message">Send message</string>
+    <string name="cd_record_voice">Record voice message</string>
+    <string name="cd_attach_image">Attach photo</string>
+    <string name="cd_audio_call">Start audio call</string>
+    <string name="cd_video_call">Start video call</string>
+    <string name="cd_chat_options">Chat options</string>
+    <string name="cd_bot_avatar">Blue Chat AI Assistant avatar</string>
+    <string name="cd_copy_uid">Copy unique UID</string>
+    <string name="cd_lock_status">Locked chat</string>
+    <string name="cd_muted">Muted conversation</string>
+    <string name="privacy_policy_title">Privacy Policy</string>
+    <string name="privacy_policy_body">Blue Chat protects your privacy with strict Firebase Security Rules. Your email address is isolated in your private user record and never exposed in public UID search. Only authorized conversation members can read or send messages in a chat or group. Do not share sensitive secrets in public status cards.</string>
+    <string name="terms_title">Terms of Service &amp; Guidelines</string>
+    <string name="terms_body">Use Blue Chat respectfully. Harassment, spam, impersonation, and abusive behavior are prohibited and may be reported to workspace moderators. All standard messaging features are completely free.</string>
+</resources>

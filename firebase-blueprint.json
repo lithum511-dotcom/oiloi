@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account record including email (owner/admin only).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "publicUid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "statusMessage": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "avatarColorIndex": { "type": "integer" },
+        "online": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "suspensionReason": { "type": "string" },
+        "warningCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "publicUid", "displayName", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Publicly searchable projection by unique BC-UID with no email or PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "publicUid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "statusMessage": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "avatarColorIndex": { "type": "integer" },
+        "online": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "publicUid", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Per-user theme, privacy, notification, and local PIN lock preferences.",
+      "type": "object",
+      "properties": {
+        "themeMode": { "type": "string", "enum": ["DARK", "LIGHT", "SYSTEM"] },
+        "compactSpacing": { "type": "boolean" },
+        "reducedMotion": { "type": "boolean" },
+        "onlineVisibility": { "type": "string", "enum": ["EVERYONE", "CONTACTS", "NOBODY"] },
+        "lastSeenVisibility": { "type": "string", "enum": ["EVERYONE", "CONTACTS", "NOBODY"] },
+        "readReceiptsEnabled": { "type": "boolean" },
+        "notifyMessages": { "type": "boolean" },
+        "notifyCalls": { "type": "boolean" },
+        "notifyGroups": { "type": "boolean" },
+        "notifyStatus": { "type": "boolean" },
+        "chatLockPinHash": { "type": "string" },
+        "autoReplyEnabled": { "type": "boolean" },
+        "autoReplyMessage": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["themeMode", "updatedAt"]
+    },
+    "Contact": {
+      "title": "Contact",
+      "description": "User contact or block relationship.",
+      "type": "object",
+      "properties": {
+        "targetUserId": { "type": "string" },
+        "targetPublicUid": { "type": "string" },
+        "targetName": { "type": "string" },
+        "targetBio": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "REJECTED", "BLOCKED"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUserId", "targetPublicUid", "targetName", "status", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct, group, or AI bot conversation (100% free, no tokens).",
+      "type": "object",
+      "properties": {
+        "isGroup": { "type": "boolean" },
+        "isBot": { "type": "boolean" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "adminUids": { "type": "array" },
+        "backgroundKey": { "type": "string" },
+        "locked": { "type": "boolean" },
+        "muted": { "type": "boolean" },
+        "pinned": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "inviteCode": { "type": "string" },
+        "inviteRevoked": { "type": "boolean" },
+        "lastMessagePreview": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "memberUids", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Free real-time chat message with denormalized memberUids for rule evaluation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderIsBot": { "type": "boolean" },
+        "content": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["TEXT", "IMAGE", "AUDIO", "SYSTEM"] },
+        "mediaUrl": { "type": "string" },
+        "mediaDurationSec": { "type": "integer" },
+        "replyToMessageId": { "type": "string" },
+        "replyToPreview": { "type": "string" },
+        "reaction": { "type": "string" },
+        "edited": { "type": "boolean" },
+        "deleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "memberUids", "senderId", "senderName", "content", "messageType", "createdAt", "updatedAt"]
+    },
+    "StatusPost": {
+      "title": "StatusPost",
+      "description": "Public 24h status update card.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "content": { "type": "string" },
+        "gradientKey": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "authorUid", "content", "gradientKey", "visibility", "createdAt"]
+    },
+    "CallLog": {
+      "title": "CallLog",
+      "description": "User-scoped call attempt history record.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "peerName": { "type": "string" },
+        "peerUid": { "type": "string" },
+        "callType": { "type": "string", "enum": ["AUDIO", "VIDEO"] },
+        "direction": { "type": "string", "enum": ["OUTGOING", "INCOMING"] },
+        "status": { "type": "string", "enum": ["SETUP_REQUIRED", "MISSED", "DECLINED", "ENDED"] },
+        "durationSec": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "peerName", "callType", "direction", "status", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User-scoped in-app notification.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "refId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "title", "body", "read", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Moderation report submitted by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["USER", "CHAT", "GROUP"] },
+        "targetId": { "type": "string" },
+        "targetLabel": { "type": "string" },
+        "category": { "type": "string" },
+        "explanation": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "REVIEWED", "RESOLVED", "DISMISSED"] },
+        "moderatorNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "targetLabel", "category", "status", "createdAt", "updatedAt"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global non-token platform configuration managed by admins.",
+      "type": "object",
+      "properties": {
+        "botEnabled": { "type": "boolean" },
+        "maintenanceMode": { "type": "boolean" },
+        "supportContact": { "type": "string" },
+        "welcomeBanner": { "type": "string" },
+        "announcement": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["botEnabled", "maintenanceMode", "updatedAt"]
+    },
+    "ExternalLink": {
+      "title": "ExternalLink",
+      "description": "Optional owner-managed external link shown with warning dialog.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string" },
+        "url": { "type": "string" },
+        "description": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["label", "url", "enabled", "sortOrder", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin security audit log entry.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string" },
+        "action": { "type": "string" },
+        "target": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "action", "target", "reason", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "UserPrivate", "description": "Private profile (PII isolated)" },
+    "/public_profiles/{userId}": { "schema": "PublicProfile", "description": "Public UID search projection" },
+    "/users/{userId}/settings/{settingId}": { "schema": "UserSettings", "description": "User preferences" },
+    "/users/{userId}/contacts/{contactId}": { "schema": "Contact", "description": "Contacts & blocks" },
+    "/users/{userId}/calls/{callId}": { "schema": "CallLog", "description": "Call history" },
+    "/users/{userId}/notifications/{notificationId}": { "schema": "NotificationItem", "description": "In-app notifications" },
+    "/conversations/{convId}": { "schema": "Conversation", "description": "Direct, group, and AI bot conversations" },
+    "/conversations/{convId}/messages/{messageId}": { "schema": "Message", "description": "Conversation messages" },
+    "/statuses/{statusId}": { "schema": "StatusPost", "description": "Public 24h status cards" },
+    "/reports/{reportId}": { "schema": "Report", "description": "Moderation reports" },
+    "/app_config/{docId}": { "schema": "AppConfig", "description": "Global platform configuration" },
+    "/external_links/{linkId}": { "schema": "ExternalLink", "description": "Optional external links" },
+    "/audit_logs/{logId}": { "schema": "AuditLog", "description": "Admin audit logs" }
+  }
+}

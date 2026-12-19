@@ -1,0 +1,8 @@
+{
+  "name": "Remix Blue Chat",
+  "description": "Real-time free social messaging app with unique UIDs, groups, voice notes, AI assistant, chat lock PIN, and 3D-inspired Material 3 design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

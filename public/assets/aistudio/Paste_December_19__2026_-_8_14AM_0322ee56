@@ -1,0 +1,215 @@
+BLUE CHAT
+
+Google AI Studio — Full-Stack Master Build Prompt
+
+Supabase • Realtime Messaging • 3D UI • Exportable Project
+
+Instructions: Copy the complete prompt below into Google AI Studio. Attach the handwritten requirement images as reference material if the workspace supports attachments. The prompt is written in English for precise technical implementation. Review all external services and credentials before production deployment.
+
+MASTER PROMPT
+
+MASTER BUILD PROMPT — BLUE CHAT
+
+You are a senior full-stack product engineer, UI/UX designer, database architect, security engineer, and QA lead. Build a complete, working, responsive social messaging application named BLUE CHAT. This is an implementation task, not a concept presentation. Do not stop after generating a landing page, mockup, static prototype, or screenshots. Create the actual application source code, connect the backend, implement the core user flows, test the flows, and provide a complete exportable project that can be run locally and deployed.
+
+Use the attached handwritten requirements as the product brief. Preserve the requested features and terminology where possible. The application should feel like a polished modern messaging platform with a distinctive 3D visual identity. The primary palette is Blue, Red, Green, and Purple. Use these colors carefully with strong contrast, tasteful gradients, soft glass surfaces, depth, subtle shadows, and smooth animation. Blue should be the main identity color. Red can indicate alerts or important actions, green can indicate online/success states, and purple can indicate premium or special features.
+
+The finished result must be practical, secure, accessible, and maintainable. If a feature requires an external provider, API key, account, or paid service, implement the integration point and clearly document the exact setup required. Never pretend a provider is connected when it is not. Never hardcode fake credentials, private keys, payment confirmations, or fabricated call connections. Use environment variables and secure server-side functions for secrets. Make reasonable engineering decisions without repeatedly asking questions. When a detail is genuinely missing, choose a safe default and document it.
+
+1. Product vision and success criteria
+
+BLUE CHAT is a user-to-user messaging application. A person should be able to register with an email address, sign in securely, receive a unique user ID (UID), complete a profile, find another person by UID, and exchange messages in real time. Users should also be able to create groups, manage group membership, send text and voice messages, make audio/video calls where the calling provider is configured, and personalize their chat experience. A user should understand the interface without training.
+
+The main success criteria are: a new user can register and sign in; the system assigns a stable unique UID; the profile can be edited; users can find each other by UID without exposing private account data; one-to-one messages arrive in real time; group messages are delivered to authorized members; users can manage notifications and privacy; locked chats require an appropriate unlock method; token balances and transactions are accurate if the token feature is enabled; and administrators can safely manage reports and platform settings.
+
+Do not make the app depend on hardcoded demo users. If sample data is useful, seed it only in a clearly marked development environment. Provide useful empty states for new accounts. Include loading, success, failure, offline, and permission-denied states for all important flows. The application must be responsive on desktop, tablet, and mobile browsers and should be structured so it can later be packaged as a mobile app.
+
+2. Technology stack and project structure
+
+Use a modern TypeScript-based web stack supported by Google AI Studio's build environment. Prefer React with TypeScript and a clean component architecture. Use a stable routing solution, a consistent design system, and a maintainable state-management approach. Use Supabase as the primary backend for Authentication, Postgres database, Realtime subscriptions, Storage, and Edge Functions where server-side logic is required. Use the official Supabase client library. Do not substitute localStorage-only mock data for the real backend.
+
+Organize the project into clear folders such as app or src, components, pages, hooks, services, lib, types, styles, and tests. Separate UI components from database access and business logic. Keep reusable components for buttons, dialogs, avatars, message bubbles, forms, navigation, toast notifications, and loading states. Use typed data models and centralized validation. Keep all configuration in environment variables. Provide an .env.example containing placeholder names only, such as VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY. Never place the Supabase service-role key in browser code.
+
+Create a README with installation, development, build, environment setup, Supabase setup, migrations, storage bucket configuration, deployment, and troubleshooting instructions. Include scripts for development, type checking, linting, testing, and production build. Ensure the project can be exported as a complete source-code project rather than only a hosted preview.
+
+3. Visual identity and 3D design system
+
+Create a premium interface with a memorable BLUE CHAT identity. The main brand color should be a rich electric or royal blue. Complement it with red, green, and purple accents. Use gradients as accents rather than placing gradients behind every element. Create a dark theme and a light theme, with the dark theme feeling cinematic and the light theme remaining clean and readable. Provide a theme selector in settings.
+
+Use a modern 3D-inspired design language: layered cards, subtle perspective, soft ambient shadows, luminous borders, dimensional icon containers, floating action buttons, and restrained glassmorphism. Add depth to the logo, profile avatar frames, call controls, group cards, and selected navigation items. Use smooth transitions for opening panels, switching tabs, showing message reactions, and entering chat rooms. Animation should be elegant and lightweight, not distracting. Respect reduced-motion preferences and avoid animations that make reading difficult.
+
+Use CSS transforms, transitions, and lightweight vector or CSS effects for most interface animation. Use WebGL or a 3D library only where it materially improves the experience and does not harm performance. Do not make the whole interface a heavy 3D scene. Keep text sharp, controls clear, and touch targets large enough for mobile use. Use consistent spacing, typography, icon sizes, corner radii, and elevation levels. Include skeleton loaders and subtle feedback for actions.
+
+4. Application navigation and layout
+
+On desktop, use a three-column messaging layout when space allows: a left navigation/sidebar, a conversation list in the center, and the active conversation on the right. On smaller screens, collapse this into a clear single-column navigation flow. The main navigation should include Chats, Contacts or People, Groups, Calls, Status, and Settings. Show the signed-in user's avatar and presence near the navigation area. Display unread message counts clearly without overwhelming the layout.
+
+The top bar should include the BLUE CHAT logo, a search action, notification access, and profile menu. The conversation list should show avatar, display name, last message preview, time, unread count, and online indicator where privacy settings allow. The chat header should show the contact or group name, avatar, presence or group member count, and actions for audio call, video call, search within conversation, and chat options.
+
+Provide a consistent mobile bottom navigation or compact navigation drawer. Make back navigation predictable. Preserve the active conversation when switching between panels where appropriate. Do not hide essential actions behind ambiguous icons; provide labels or accessible tooltips. Add an onboarding screen for first-time users and a useful empty conversation state.
+
+5. Registration, authentication, and account recovery
+
+Implement registration and sign-in using Supabase Auth. Support email and password registration, email verification, sign-in, sign-out, password reset, and session persistence. Validate email format and password requirements on the client, but always enforce authorization and validation on the server/backend as well. Show clear messages when an email is already registered, verification is required, a password is incorrect, or a network error occurs.
+
+After successful registration, create a profile row linked to the authenticated Supabase user. Generate a public, stable, unique BLUE CHAT UID for the profile. The UID should be random and non-sequential, collision-checked by a database uniqueness constraint, and safe to share with other users. Do not use an email address or internal Supabase auth UUID as the public UID. Display the UID in the user's profile with a copy button and an explanation that friends can use it to find the account.
+
+Include password reset through the configured Supabase email flow. Do not create a backdoor login, shared default password, or hidden administrator credential. Add optional future-ready support for OAuth providers only if configured. Explain how to configure email templates, redirect URLs, and SMTP in Supabase. Ensure users cannot read or modify another user's authentication data.
+
+6. User profile and presence
+
+Create a profile page with profile photo, display name, unique UID, short bio/about text, and optional status message. Users should be able to edit their display name, bio, profile photo, and selected privacy settings. Validate file type and size before upload. Store profile photos in a Supabase Storage bucket with appropriate access rules. Use generated fallback avatars when no photo is set.
+
+Presence should support online, offline, and last-seen states, but visibility must respect privacy preferences. Do not expose precise activity history to all users. Update presence responsibly and avoid excessive writes. Users should be able to choose who can see their online status and last seen information, using options such as everyone, contacts, or nobody. Display profile information in a compact, readable card when a user opens another person's profile.
+
+Allow users to block or report another account from the profile and conversation menus. A blocked user must not be able to start new direct conversations or continue unwanted contact, subject to a clear product policy. Provide confirmation for destructive actions. Do not reveal a user's private email address through public profile search.
+
+7. Find people by UID and manage contacts
+
+Build a people search screen where a signed-in user can enter another person's BLUE CHAT UID. Search should return only the intended public profile fields: display name, avatar, UID, and permitted presence state. Do not expose email, phone number, private metadata, or internal database identifiers. Normalize UID input safely and show a helpful no-results message.
+
+Users should be able to send a contact or chat request if the product uses a request model. Include pending, accepted, rejected, and blocked states. Prevent duplicate requests and prevent users from sending requests to themselves. Provide a clear way to start a conversation after the request is accepted, or allow direct messaging if the configured privacy policy permits it. Include a contacts list with search and sorting.
+
+The UID lookup must be rate-limited to reduce enumeration and abuse. Do not allow a public endpoint to return a full user directory. Add server-side validation and audit relevant abuse events. Include copy/share UID controls and a QR-code-ready design area if feasible, but do not make QR functionality a blocker for the core release.
+
+8. One-to-one real-time text chat
+
+Implement direct conversations using Supabase Postgres and Realtime. A conversation must have a well-defined membership record. Only members may read messages, send messages, or subscribe to message updates. Messages should include sender, conversation, content, type, timestamps, and delivery/read metadata where appropriate. Use database-generated timestamps and stable IDs.
+
+Support sending and receiving text messages, multiline composition, emoji input, message timestamps, unread indicators, and pagination for older messages. Use optimistic UI only when it can safely reconcile with the server response. Display a sending state, sent state, failed state, and retry action. Do not lose a message silently if the connection drops. Subscribe to updates only for conversations the user is authorized to access and clean up subscriptions when leaving a conversation.
+
+Support message editing and deletion only according to a clear policy. If a message is edited, show an edited marker. If deleted, use a server-side authorization check and an appropriate tombstone or deletion strategy. Add reply-to-message support if feasible. Add copy text and basic message selection actions. Keep the composer usable on mobile and ensure keyboard behavior does not cover the input.
+
+9. Voice messages and media attachments
+
+Add voice-message recording where the browser supports microphone access. Ask for permission only after the user taps the record control. Provide a clear recording indicator, elapsed time, cancel action, preview, and send action. Upload the audio file to Supabase Storage using a private bucket or access-controlled object path. Store metadata in the message record. Recipients should be able to play, pause, seek, and see message duration.
+
+Support image attachments as a first media type. Validate MIME type, file size, and upload status. Provide a preview before sending and a retry option after failure. Use signed URLs or authenticated access for private files. Do not expose private storage objects through permanent public URLs. Add future-ready message type handling for documents and video, but do not claim unsupported formats work.
+
+For audio playback, provide accessible controls and a visible loading state. Ensure media files are not automatically downloaded or played without user action. If recording is unavailable or denied, explain how the user can enable permission and allow text chat to continue normally.
+
+10. Audio and video calling
+
+Implement audio and video call interfaces with a real calling architecture. Use WebRTC with a secure signaling channel or integrate a reputable calling provider. Supabase Realtime may be used for signaling only if the signaling messages are protected, ephemeral where appropriate, and restricted to the call participants. Do not pretend that a call is connected merely because a button was clicked. Show ringing, connecting, connected, reconnecting, ended, declined, busy, and failed states.
+
+The call screen should include the other participant's name and avatar, call duration after connection, mute/unmute, camera on/off, switch camera where supported, speaker or audio output controls where supported, and end-call. Request camera and microphone permissions at the moment the user initiates or accepts a call. Handle denied permissions, missing devices, browser incompatibility, network interruptions, and ICE connection failures gracefully. Use HTTPS in production because browser media permissions require a secure context.
+
+Document the required STUN/TURN configuration. A production calling service normally needs a TURN relay for users behind restrictive networks. Keep TURN credentials on a secure server and never hardcode long-lived credentials in client code. If no calling provider or TURN service has been configured, show a clear setup-required state and keep the rest of the messaging app functional.
+
+11. Groups and group administration
+
+Allow users to create a group with a group name, optional description, group image, and selected members. The creator becomes the initial group owner or administrator. Add member roles such as owner, admin, and member. Only authorized roles can change group settings, add or remove members, appoint admins, or delete the group. Enforce all permissions in the database or server-side functions, not only by hiding buttons in the interface.
+
+Users should be able to join through an invitation or approved join request. Provide invitation links only if they are protected by secure random tokens, expiry, revocation, and appropriate usage limits. Show the group member list and role labels. Include group chat with the same real-time messaging features as direct chat. Provide a group settings page with edit name, description, image, member management, mute notifications, leave group, and report group actions.
+
+Prevent unauthorized users from reading group messages after removal. Decide and document whether removed members retain access to old messages; implement the same rule consistently. Record important administrative actions in an audit log. Confirm before removing members or deleting a group.
+
+12. Locked chats and privacy controls
+
+Implement a private chat-lock feature for a user's local account experience. A user can choose to lock a conversation and require an app PIN or device-supported biometric authentication before opening it. Do not store a plaintext PIN. If a PIN is used, store only a secure salted hash and apply rate limiting and lockout protections. Prefer platform-supported WebAuthn or device authentication when available and properly configured.
+
+Explain the security boundary clearly: a client-side chat lock hides the conversation in the interface but does not automatically provide end-to-end encryption. Do not claim that messages are end-to-end encrypted unless a reviewed encryption protocol has actually been implemented. If end-to-end encryption is not part of the first release, describe the data protection model accurately and keep the architecture ready for a future audited implementation.
+
+Add privacy settings for profile visibility, online status, last seen, read receipts, who can add the user to groups, and blocked accounts. Respect these settings consistently in queries and realtime updates. Provide a clear privacy policy page and a way to report security concerns.
+
+13. Chat backgrounds, themes, and personalization
+
+Allow a user to customize the background of an individual conversation. Offer a small set of built-in gradients, solid colors, and subtle patterns. If custom image backgrounds are supported, validate image dimensions and size and store them in a user-owned or conversation-specific storage location with appropriate access controls. Background settings should be personal by default and should not unexpectedly change the other participant's view.
+
+Allow theme selection among light, dark, and system. Use Blue, Red, Green, and Purple as the central palette while maintaining accessible contrast. Provide options for message bubble style, compact or comfortable spacing, and reduced animation. Persist preferences in a user settings table and load them after authentication. Provide a reset-to-default option.
+
+Do not let a background reduce message readability. Apply an appropriate translucent surface behind message bubbles and ensure contrast for timestamps, links, and status indicators. Preview the selected background before applying it. Provide a sensible fallback if an uploaded image fails to load.
+
+15. Notifications and call ringing
+
+Implement in-app notifications for new messages, contact requests, group invitations, mentions if supported, and call events. Include unread counts and a notification center with mark-as-read and clear actions. Realtime updates should refresh notification state without requiring a page reload. Respect per-conversation mute settings and user-level notification preferences.
+
+Browser push notifications may be implemented with the standard service worker and push subscription flow where supported. Request notification permission only after the user explicitly chooses to enable notifications. Store push subscriptions securely and allow users to revoke them. Do not send sensitive message content in push payloads by default; use a generic notification and fetch authorized details after the user opens the app.
+
+Call ringing should be delivered to the intended recipient through the configured signaling or push mechanism. Handle missed calls, declined calls, expired ringing sessions, and multiple devices. Provide notification settings for messages, calls, groups, and status. If push infrastructure is not configured, in-app notifications must still work.
+
+16. Auto chat bot and automated replies
+
+Create a clearly labeled BLUE CHAT assistant bot or automated reply feature. The bot must never impersonate a real person. Display a bot badge and explain that responses are automated. Users should be able to open a bot conversation, send a message, and receive a response through a configured backend function or AI provider.
+
+Keep provider API keys on the server, never in browser code. Use an Edge Function or secure backend endpoint to call the selected AI service. Add rate limits, usage limits, error handling, and a way to disable the bot. Do not send private conversations to an AI provider unless the user has been informed and has explicitly enabled that feature. Do not train on or retain user messages beyond the configured provider and product policy.
+
+If an external AI API key is missing, provide a setup message and a safe non-AI help menu rather than returning fabricated intelligent responses. Support optional automatic replies for a user's own account only as an explicit opt-in, with a visible automated-reply indicator and controls to pause or edit the message.
+
+17. Token and credit system
+
+If the BLUE CHAT product includes tokens, implement them as a transparent internal credit ledger. Clearly explain what tokens are used for and whether they are free credits, promotional credits, or purchased credits. Never represent tokens as cash, investment returns, cryptocurrency, or guaranteed monetary value unless a compliant payment and legal framework has been separately designed and reviewed.
+
+Use a ledger model rather than allowing the client to directly edit a balance. Every credit or debit must be a server-authorized transaction with a unique transaction ID, reason, timestamp, and status. The displayed balance should be derived from verified ledger entries or maintained by a database transaction that guarantees consistency. Prevent duplicate credits through idempotency keys. Do not accept a client-side claim or screenshot as proof of payment.
+
+If real payments are introduced, integrate a legitimate payment provider using its verified server-side webhook. Never store card details. Show pending, completed, failed, and refunded states. Provide transaction history and clear support information. If the token system is not fully configured, disable real-money purchase actions and show an honest configuration notice.
+
+Add an optional token-gated messaging rule because the owner may require users to have tokens before chatting. Make the rule configurable by an authorized administrator: choose whether tokens are required for starting a new chat, sending each text message, sending media, or starting a call, and configure the exact token cost for each action. When a user has insufficient tokens, do not send the message or start the chargeable action; show the required amount, the available balance, and a clear route to the wallet or approved top-up flow. Show the cost before the user confirms a chargeable action. Deduct tokens atomically on the server only after the action is accepted, prevent duplicate charges on retries, and record every debit in the ledger. Do not charge for failed actions. Include a configurable free-chat mode so the owner can disable token gating during testing or later. Never silently deduct tokens.
+
+18. External links supplied by the owner
+
+The owner supplied these three URLs as possible external destinations: https://uplcm.com/4/12381511, https://uplcm.com/4/12381510, and https://uplcm.com/4/12401961. Do not assume what these links do, who owns them, or whether they are safe. Do not scrape them, bypass redirects, inject scripts, or treat a click as proof that a user earned tokens or completed a payment. Do not automatically open them or redirect users without a clear user action.
+
+If the owner confirms that these are legitimate promotional or information links, place them in a configurable External Links section in the admin settings. Show a descriptive label that the owner can edit, open links only after the user taps, and clearly indicate that the destination is external. Do not make access to ordinary messaging dependent on clicking these links. Do not use them as an authentication method, payment verification method, or token-crediting mechanism. Any reward tied to an external action must be verified through a trusted provider callback or reviewed manually by an authorized administrator.
+
+21. Admin dashboard and moderation
+
+Build a separate protected admin area for authorized platform administrators. Do not rely on a hidden URL or client-side role check alone. Store admin roles in a protected database structure and enforce them through Row Level Security policies and server-side functions. Never expose a universal admin password or a secret credential in the frontend bundle. Create administrator accounts through a secure, documented provisioning process.
+
+The dashboard should show useful operational summaries such as total registered users, active users if measured reliably, reported accounts, open reports, groups, and message volume. Avoid exposing private message content to administrators by default. Moderation should focus on reports, account status, abuse patterns, and policy enforcement. Provide actions such as review report, warn user, temporarily suspend, restore account, and record moderation notes, with authorization and audit logs.
+
+Include admin management for configurable app settings, external links, token rules, and feature flags. Sensitive actions should require confirmation and be recorded with the acting admin, timestamp, target, and reason. Restrict access to the admin area to verified authorized accounts. Include a safe initial setup guide rather than hardcoded credentials.
+
+22. Supabase database design
+
+Create SQL migrations for a normalized Postgres schema. At minimum consider profiles, user_settings, contacts or contact_requests, conversations, conversation_members, messages, message_receipts, groups or group metadata, group_members, calls or call_sessions, notifications, user_blocks, reports, token_ledger, user_statuses, and audit_logs. Use UUID primary keys, foreign keys, timestamps, indexes for common lookups, and uniqueness constraints for public UIDs and membership relationships.
+
+Model direct and group conversations consistently where possible. Ensure every message belongs to a conversation and every sender is an authorized member at the time of sending. Store media metadata separately from private file content. Use explicit message types such as text, image, audio, and system event. Add indexes for conversation timeline queries, unread message lookups, UID lookup, membership checks, and notification retrieval.
+
+Write migrations that can be applied to a fresh Supabase project. Include seed data only for local development. Avoid destructive migrations without a safe migration strategy. Use database constraints to enforce invariants wherever possible. Provide a schema diagram or concise relationship explanation in the README. Do not use a single unstructured JSON column as a substitute for relational data.
+
+23. Supabase Row Level Security and storage rules
+
+Enable Row Level Security on all user-facing tables. Write explicit policies for SELECT, INSERT, UPDATE, and DELETE. A user may read and update only their own profile fields, subject to controlled public profile lookup. Conversation members may read messages in their conversations. Only an authenticated member may insert a message, and the sender ID must match the authenticated user. Only authorized group roles may modify group metadata or membership. Users may read only their own notifications, settings, blocks, reports they are entitled to view, and token transactions.
+
+Do not trust a user ID supplied by the browser. Derive the authenticated identity from the Supabase session inside policies or secure functions. Restrict access to administrative tables. Keep service-role credentials server-side only. For Storage, use private buckets for voice messages and private media, with policies tied to conversation membership or ownership. Validate object paths and metadata.
+
+Test policies using multiple test accounts, including a non-member attempting to read a conversation, a blocked user attempting to contact someone, a normal user attempting an admin action, and a group member attempting to appoint an admin without permission. A secure app must fail closed: if authorization cannot be confirmed, deny access.
+
+26. Safety, abuse prevention, and trust
+
+Include block and report tools in profiles, direct chats, and groups. A report should capture a category, optional explanation, target, and relevant reference IDs without unnecessarily copying private content. Restrict report visibility to authorized moderators. Provide rate limits for login attempts, UID searches, contact requests, messages, uploads, and token operations. Validate all user-provided text and file metadata.
+
+Prevent common web vulnerabilities including cross-site scripting, injection, insecure direct object references, broken access control, and accidental secret exposure. Use safe rendering for message content. Do not execute HTML sent in messages. Use secure headers and HTTPS in deployment. Keep dependencies current and avoid unnecessary packages.
+
+Provide a clear privacy policy, terms of service, community guidelines, and support contact placeholder that the owner can configure. Do not invent a real company address or legal identity. Make it clear when a feature is experimental or requires additional setup. Treat user safety and data privacy as core requirements rather than optional polish.
+
+27. Detailed screen requirements
+
+Create and connect the following screens: Welcome/Onboarding; Register; Login; Forgot Password; Email Verification Notice; Main Chats; Direct Chat; New Chat / Find by UID; Contacts; Group List; Create Group; Group Chat; Group Details; Calls; Incoming Call; Active Audio Call; Active Video Call; Status Feed; Create Status; Profile; Edit Profile; Settings; Privacy Settings; Notification Settings; Theme and Chat Background Settings; Locked Chats; Linked Devices; Token Wallet and Transaction History if enabled; Help and About; Report Flow; Admin Login or Admin Access Gate; Admin Overview; User Moderation; Reports Queue; Token Configuration; External Link Configuration; and App Configuration.
+
+Each screen must be functional and connected to the correct data flow. Add empty states, loading states, error states, success confirmations, and responsive layouts. Do not create navigation links to screens that do not exist. Every visible button must perform its advertised action or be clearly disabled with an explanation. Provide a coherent back-navigation model and preserve unsaved form changes with a confirmation prompt where appropriate.
+
+29. Testing and acceptance criteria
+
+Create tests for the most important user journeys. Test registration, email verification handling, sign-in, password reset, profile editing, UID lookup, contact requests, direct messaging, group creation, group roles, file upload authorization, locked chat access, notification preferences, blocking, reporting, and token ledger integrity if enabled. Test with at least two normal accounts and one administrator account in a safe test environment.
+
+Verify that a user cannot read another user's private conversation, cannot send a message as another user, cannot access a private attachment without authorization, cannot modify a token balance directly, and cannot perform admin actions without the admin role. Test responsive layouts at common mobile, tablet, and desktop widths. Test keyboard navigation and reduced-motion settings.
+
+Before declaring the build complete, run type checks, linting, tests, and a production build. Fix all blocking errors. If a provider integration cannot be tested because credentials are missing, identify it as pending configuration and provide exact setup steps. Do not report a test as passed if it was not run.
+
+30. Deployment and export requirements
+
+Prepare the project so the owner can export and run it outside Google AI Studio. Include all source files, package configuration, lockfile if available, SQL migrations, Supabase Edge Functions, assets, styles, tests, .env.example, and README. Do not provide only screenshots or a single HTML mockup. Ensure there are no missing imports, placeholder routes, or broken build scripts.
+
+Provide exact commands for installing dependencies, setting environment variables, running locally, applying Supabase migrations, deploying Edge Functions, and creating a production build. Explain how to deploy the frontend to a supported hosting platform and configure the production domain in Supabase Auth redirect settings. Include instructions for HTTPS, email provider setup, storage buckets, RLS, Realtime publication, and optional TURN or AI provider configuration.
+
+If Google AI Studio offers a direct export or download function in the current environment, use it to provide the complete project archive or source files. If direct export is not available, clearly state that limitation and provide every generated file in an organized form that can be copied or downloaded. Do not claim that an app has been deployed, published, or built on the owner's device unless that action has actually been completed and verified.
+
+31. Required delivery sequence
+
+Work in this order. First inspect the available project workspace and identify the build framework. Second create the design system and responsive application shell. Third configure Supabase client initialization and environment variables. Fourth create database migrations and RLS policies. Fifth implement authentication and profile creation with unique UID. Sixth implement UID search, contacts, direct conversations, and real-time text messages. Seventh implement groups and group permissions. Eighth implement media and voice messages. Ninth implement calling interfaces and the real signaling/provider integration point. Tenth implement settings, chat lock, themes, status, notifications, and bot. Eleventh implement the token ledger only with secure server-side rules. Twelfth implement the protected admin dashboard and moderation. Thirteenth write tests, run the production build, fix errors, and prepare export files.
+
+At each stage, keep the application runnable. Do not replace working functionality with a visual mockup during later stages. Keep a short implementation checklist in the project documentation. If the environment has execution tools, run the relevant commands and inspect the results. If credentials are missing, continue with the rest of the application and mark only the affected integration as awaiting configuration.
+
+Prompt document word count (approx.): 5,188
